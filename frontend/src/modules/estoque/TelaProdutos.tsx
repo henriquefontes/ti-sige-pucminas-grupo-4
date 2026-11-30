@@ -8,7 +8,6 @@ import { perfilPode } from '../../core/modulo';
 import {
   Abas,
   Botao,
-  CabecalhoPagina,
   CampoTexto,
   Carregando,
   Cartao,
@@ -154,7 +153,6 @@ export function TelaProdutos() {
 
   return (
     <>
-      <CabecalhoPagina trilha="Estoque" titulo="Produtos e lotes" />
       <div className="est-barra">
         <Abas<Filtro>
           rotuloAcessivel="Filtros de estoque"

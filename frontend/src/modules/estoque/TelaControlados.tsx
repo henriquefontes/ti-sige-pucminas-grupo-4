@@ -4,7 +4,6 @@ import { chamar, mensagemDeErro } from '../../core/api';
 import { formatarData, formatarDataHora } from '../../core/formatos';
 import {
   Botao,
-  CabecalhoPagina,
   CampoTexto,
   Carregando,
   Cartao,
@@ -160,8 +159,6 @@ export function TelaControlados() {
 
   return (
     <>
-      <CabecalhoPagina trilha="Estoque" titulo="Controlados · SNGPC" />
-
       <div className="est-grade-3">
         <Cartao className="est-cartao">
           <span className="est-cartao__rotulo">Período de escrituração</span>

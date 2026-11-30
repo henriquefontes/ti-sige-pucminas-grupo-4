@@ -2,16 +2,7 @@ import { useEffect, useState } from 'react';
 import { rotasEstoque, type InventarioDetalhe } from '@vitalis/shared';
 import { chamar, mensagemDeErro } from '../../core/api';
 import { formatarDataHora, formatarMesAno } from '../../core/formatos';
-import {
-  Botao,
-  CabecalhoPagina,
-  Carregando,
-  Cartao,
-  Etiqueta,
-  Modal,
-  Tabela,
-  useAviso,
-} from '../../core/ui';
+import { Botao, Carregando, Cartao, Etiqueta, Modal, Tabela, useAviso } from '../../core/ui';
 import { useCarregar } from './comum';
 
 /** RF-EST-06: abrir o inventário, digitar as contagens, ver as diferenças e fechar. */
@@ -90,31 +81,27 @@ export function TelaInventario() {
 
   return (
     <>
-      <CabecalhoPagina
-        trilha="Estoque"
-        titulo="Inventário"
-        acoes={
-          aberto ? (
-            <>
-              <Botao onClick={salvar} carregando={ocupado}>
-                Salvar contagens
-              </Botao>
-              <Botao
-                variante="escuro"
-                disabled={ocupado || faltando > 0}
-                title={faltando > 0 ? `Faltam ${faltando} lote(s) sem contagem` : undefined}
-                onClick={() => setConfirmarFechamento(true)}
-              >
-                Fechar inventário
-              </Botao>
-            </>
-          ) : (
-            <Botao variante="primario" onClick={abrir} carregando={ocupado}>
-              Abrir inventário
+      <div className="est-barra est-barra--direita">
+        {aberto ? (
+          <>
+            <Botao onClick={salvar} carregando={ocupado}>
+              Salvar contagens
             </Botao>
-          )
-        }
-      />
+            <Botao
+              variante="escuro"
+              disabled={ocupado || faltando > 0}
+              title={faltando > 0 ? `Faltam ${faltando} lote(s) sem contagem` : undefined}
+              onClick={() => setConfirmarFechamento(true)}
+            >
+              Fechar inventário
+            </Botao>
+          </>
+        ) : (
+          <Botao variante="primario" onClick={abrir} carregando={ocupado}>
+            Abrir inventário
+          </Botao>
+        )}
+      </div>
 
       {lista.carregando && !lista.dados ? (
         <Carregando />

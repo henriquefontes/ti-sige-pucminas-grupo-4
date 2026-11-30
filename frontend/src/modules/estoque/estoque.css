@@ -1,5 +1,9 @@
 /* Estilos do módulo de estoque (prefixo est-). */
 
+.est-barra.est-barra--direita {
+  justify-content: flex-end;
+}
+
 .est-barra {
   display: flex;
   align-items: center;
