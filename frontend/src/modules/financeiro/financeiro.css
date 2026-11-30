@@ -1,0 +1,140 @@
+/* Estilos do módulo financeiro (prefixo fin-). */
+
+.fin-barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-4);
+  flex-wrap: wrap;
+  margin: var(--esp-5) 0;
+}
+
+.fin-credor {
+  font-weight: var(--peso-medio);
+}
+
+.fin-sub {
+  display: block;
+  font-size: var(--texto-sm);
+  color: var(--cor-texto-suave);
+}
+
+.fin-acoes {
+  display: flex;
+  gap: var(--esp-2);
+  justify-content: flex-end;
+}
+
+.fin-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-4);
+}
+
+.fin-grade-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--esp-4);
+}
+
+.fin-grafico {
+  padding: var(--esp-6);
+}
+
+.fin-grafico__cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--esp-6);
+}
+
+.fin-legenda {
+  display: flex;
+  gap: var(--esp-4);
+  font-size: var(--texto-sm);
+  color: var(--cor-texto-2);
+}
+
+.fin-legenda__marca {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  margin-right: var(--esp-2);
+  vertical-align: -1px;
+}
+
+.fin-entrada {
+  background: var(--cor-primaria-grafico);
+}
+
+.fin-saida {
+  background: var(--cor-primaria-grafico-suave);
+}
+
+.fin-semanas {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: var(--esp-4);
+}
+
+.fin-semana {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--esp-2);
+}
+
+.fin-barras {
+  height: 160px;
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.fin-barra-valor {
+  width: 26px;
+  min-height: 2px;
+  border-radius: 3px 3px 0 0;
+}
+
+.fin-semana__rotulo {
+  font-size: var(--texto-sm);
+  color: var(--cor-texto-2);
+}
+
+.fin-semana__saldo {
+  font-family: var(--fonte-mono);
+  font-size: var(--texto-xs);
+}
+
+.fin-caixa {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: var(--esp-5);
+  align-items: start;
+}
+
+.fin-totais {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-3);
+  padding: var(--esp-5);
+}
+
+.fin-linha {
+  display: flex;
+  justify-content: space-between;
+}
+
+.fin-secao {
+  margin-top: var(--esp-6);
+}
+
+@media (max-width: 900px) {
+  .fin-grade-2,
+  .fin-caixa {
+    grid-template-columns: 1fr;
+  }
+}
