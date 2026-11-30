@@ -1,0 +1,237 @@
+/* Estilos do módulo de vendas (prefixo ven-). */
+
+.ven-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: var(--esp-5);
+  align-items: start;
+}
+
+.ven-coluna {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-4);
+  min-width: 0;
+}
+
+.ven-busca {
+  position: relative;
+}
+
+.ven-sugestoes {
+  position: absolute;
+  z-index: 10;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-md);
+  box-shadow: var(--sombra-popover);
+  max-height: 320px;
+  overflow: auto;
+  list-style: none;
+  margin: 0;
+  padding: var(--esp-1);
+}
+
+.ven-sugestoes button {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  gap: var(--esp-3);
+  padding: var(--esp-3);
+  border: 0;
+  background: none;
+  border-radius: var(--raio-sm);
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+}
+
+.ven-sugestoes button:hover,
+.ven-sugestoes button:focus-visible {
+  background: var(--cor-hover);
+}
+
+.ven-nome {
+  font-weight: var(--peso-medio);
+}
+
+.ven-sub {
+  display: block;
+  font-size: var(--texto-sm);
+  color: var(--cor-texto-suave);
+}
+
+.ven-quantidade {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-2);
+}
+
+.ven-quantidade button {
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--cor-borda-campo);
+  border-radius: var(--raio-sm);
+  background: var(--cor-superficie);
+  cursor: pointer;
+}
+
+.ven-quantidade span {
+  min-width: 24px;
+  text-align: center;
+}
+
+.ven-lote {
+  font-family: var(--fonte-mono);
+  font-size: var(--texto-xs);
+  min-width: 140px;
+}
+
+.ven-remover {
+  border: 0;
+  background: none;
+  color: var(--cor-texto-suave);
+  cursor: pointer;
+  font-size: var(--texto-lg);
+}
+
+.ven-receita {
+  padding: var(--esp-5);
+}
+
+.ven-receita__cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--esp-3);
+  margin-bottom: var(--esp-4);
+}
+
+.ven-grade-receita {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--esp-3);
+}
+
+.ven-painel {
+  padding: var(--esp-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-4);
+  position: sticky;
+  top: var(--esp-5);
+}
+
+.ven-rotulo {
+  font-size: var(--texto-sm);
+  color: var(--cor-texto-2);
+}
+
+.ven-cliente {
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-md);
+  padding: var(--esp-3) var(--esp-4);
+  display: flex;
+  justify-content: space-between;
+  gap: var(--esp-3);
+}
+
+.ven-linha {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--texto-md);
+}
+
+.ven-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-top: 1px solid var(--cor-divisor);
+  padding-top: var(--esp-4);
+}
+
+.ven-total strong {
+  font-size: var(--texto-3xl);
+  letter-spacing: var(--espaco-letra-titulo);
+}
+
+.ven-pagamentos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--esp-2);
+}
+
+.ven-pagamento {
+  height: var(--altura-botao);
+  border: 1px solid var(--cor-borda-campo);
+  border-radius: var(--raio-md);
+  background: var(--cor-superficie);
+  cursor: pointer;
+  font: inherit;
+}
+
+.ven-pagamento[aria-pressed='true'] {
+  border-color: var(--cor-primaria);
+  background: var(--cor-primaria-suave);
+  color: var(--cor-primaria-texto);
+  font-weight: var(--peso-medio);
+}
+
+.ven-pagamento:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ven-nota {
+  font-size: var(--texto-xs);
+  color: var(--cor-texto-suave);
+  line-height: 1.5;
+}
+
+.ven-erro {
+  color: var(--cor-critico-texto);
+  font-size: var(--texto-sm);
+}
+
+.ven-cupom {
+  font-family: var(--fonte-mono);
+  font-size: var(--texto-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-2);
+}
+
+.ven-cupom__linha {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--esp-3);
+}
+
+.ven-cupom__cancelado {
+  text-decoration: line-through;
+  color: var(--cor-texto-suave);
+}
+
+.ven-barra {
+  display: flex;
+  gap: var(--esp-3);
+  align-items: flex-end;
+  margin-bottom: var(--esp-5);
+}
+
+@media (max-width: 1100px) {
+  .ven-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .ven-grade-receita {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ven-painel {
+    position: static;
+  }
+}
