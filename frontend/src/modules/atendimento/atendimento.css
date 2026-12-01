@@ -1,0 +1,121 @@
+/* Estilos do módulo de atendimento (prefixo atd-). */
+
+.atd-barra.atd-barra--direita {
+  justify-content: flex-end;
+}
+
+.atd-barra {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--esp-4);
+  flex-wrap: wrap;
+  margin-bottom: var(--esp-5);
+}
+
+.atd-barra__busca {
+  flex: 1;
+  max-width: 420px;
+}
+
+.atd-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-4);
+}
+
+.atd-grade-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--esp-4);
+}
+
+.atd-grade-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--esp-4);
+}
+
+.atd-consentimento {
+  display: flex;
+  gap: var(--esp-3);
+  align-items: flex-start;
+  padding: var(--esp-4);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-md);
+  background: var(--cor-campo-leitura);
+  font-size: var(--texto-sm);
+}
+
+.atd-consentimento input {
+  margin-top: 3px;
+}
+
+.atd-nome {
+  font-weight: var(--peso-medio);
+}
+
+.atd-sub {
+  display: block;
+  font-size: var(--texto-sm);
+  color: var(--cor-texto-suave);
+}
+
+.atd-resultado {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-4);
+}
+
+.atd-resultado__item {
+  padding: var(--esp-5);
+}
+
+.atd-resultado__cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--esp-4);
+  margin-bottom: var(--esp-3);
+}
+
+.atd-json {
+  max-height: 260px;
+  overflow: auto;
+  padding: var(--esp-4);
+  background: var(--cor-campo-leitura);
+  border-radius: var(--raio-md);
+  font-family: var(--fonte-mono);
+  font-size: var(--texto-xs);
+  white-space: pre-wrap;
+}
+
+.atd-itens {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-3);
+}
+
+.atd-item {
+  display: grid;
+  grid-template-columns: 1fr 120px auto;
+  gap: var(--esp-3);
+  align-items: end;
+}
+
+.atd-acoes {
+  display: flex;
+  gap: var(--esp-2);
+  justify-content: flex-end;
+}
+
+.atd-secao {
+  margin-top: var(--esp-6);
+}
+
+@media (max-width: 900px) {
+  .atd-grade-2,
+  .atd-grade-3 {
+    grid-template-columns: 1fr;
+  }
+}
