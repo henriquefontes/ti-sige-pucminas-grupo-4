@@ -14,7 +14,6 @@ import { formatarHora, formatarMesAno, formatarMoeda } from '../../core/formatos
 import { perfilPode } from '../../core/modulo';
 import {
   Botao,
-  CabecalhoPagina,
   CampoTexto,
   Carregando,
   Cartao,
@@ -66,11 +65,6 @@ export function TelaHistorico() {
 
   return (
     <>
-      <CabecalhoPagina
-        trilha="Comercial"
-        titulo="Vendas do dia"
-        acoes={<Link to="/vendas">Nova venda</Link>}
-      />
       <div className="ven-barra">
         <CampoTexto
           rotulo="Dia"
@@ -82,6 +76,9 @@ export function TelaHistorico() {
         <span className="texto-suave">
           {(vendas ?? []).length} venda(s) · {formatarMoeda(total)} finalizados
         </span>
+        <Link className="ven-barra__link" to="/vendas">
+          Nova venda
+        </Link>
       </div>
       <Cartao>
         {!vendas ? (

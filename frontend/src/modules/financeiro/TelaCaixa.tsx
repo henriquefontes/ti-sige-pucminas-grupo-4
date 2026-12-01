@@ -8,15 +8,7 @@ import {
 } from '@vitalis/shared';
 import { chamar, mensagemDeErro } from '../../core/api';
 import { formatarDataHora, formatarMoeda } from '../../core/formatos';
-import {
-  Botao,
-  CabecalhoPagina,
-  CampoTexto,
-  Carregando,
-  Cartao,
-  Tabela,
-  useAviso,
-} from '../../core/ui';
+import { Botao, CampoTexto, Carregando, Cartao, Tabela, useAviso } from '../../core/ui';
 import { useCarregar } from './comum';
 
 /** RF-FIN-08: abertura com valor inicial, totais por forma de pagamento, fechamento e histórico. */
@@ -66,7 +58,6 @@ export function TelaCaixa() {
   const caixa = atual.dados;
   return (
     <>
-      <CabecalhoPagina trilha="Financeiro" titulo="Caixa diário" />
       {atual.carregando && !caixa && atual.dados === null && !atual.erro ? (
         <Carregando />
       ) : (

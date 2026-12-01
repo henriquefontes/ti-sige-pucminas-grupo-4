@@ -215,6 +215,10 @@
   color: var(--cor-texto-suave);
 }
 
+.ven-barra.ven-barra--direita {
+  justify-content: flex-end;
+}
+
 .ven-barra {
   display: flex;
   gap: var(--esp-3);
@@ -234,4 +238,9 @@
   .ven-painel {
     position: static;
   }
+}
+
+.ven-barra__link {
+  margin-left: auto;
+  align-self: center;
 }

@@ -11,7 +11,6 @@ import { formatarData, formatarMoeda } from '../../core/formatos';
 import {
   Abas,
   Botao,
-  CabecalhoPagina,
   Carregando,
   Cartao,
   CartaoIndicador,
@@ -177,7 +176,6 @@ export function TelaFinanceiro() {
   const r = resumo.dados;
   return (
     <>
-      <CabecalhoPagina trilha="Financeiro" titulo="Contas e fluxo de caixa" />
       <GradeIndicadores>
         <CartaoIndicador
           rotulo="Saldo em caixa"

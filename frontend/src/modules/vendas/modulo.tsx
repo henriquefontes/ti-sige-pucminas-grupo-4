@@ -8,7 +8,12 @@ import './vendas.css';
 
 export default {
   rotas: [
-    { caminho: '/vendas', elemento: <TelaVendas />, perfis: ['ATENDENTE', 'FARMACEUTICO'] },
+    {
+      caminho: '/vendas',
+      elemento: <TelaVendas />,
+      perfis: ['ATENDENTE', 'FARMACEUTICO'],
+      titulo: 'Nova venda',
+    },
     {
       caminho: '/vendas/historico',
       elemento: <TelaHistorico />,

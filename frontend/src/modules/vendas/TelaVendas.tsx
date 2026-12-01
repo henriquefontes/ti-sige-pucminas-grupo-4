@@ -15,7 +15,6 @@ import { chamar, ErroApi, mensagemDeErro } from '../../core/api';
 import { formatarMesAno, formatarMoeda } from '../../core/formatos';
 import {
   Botao,
-  CabecalhoPagina,
   CampoTexto,
   Cartao,
   Etiqueta,
@@ -304,11 +303,9 @@ export function TelaVendas() {
 
   return (
     <>
-      <CabecalhoPagina
-        trilha="Comercial"
-        titulo="Nova venda"
-        acoes={<Link to="/vendas/historico">Vendas do dia</Link>}
-      />
+      <div className="ven-barra ven-barra--direita">
+        <Link to="/vendas/historico">Vendas do dia</Link>
+      </div>
       <div className="ven-layout">
         <div className="ven-coluna">
           <div className="ven-busca">
