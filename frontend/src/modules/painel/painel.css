@@ -1,0 +1,127 @@
+/* Estilos do painel (prefixo pai-). */
+
+.pai-tela {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-7);
+}
+
+.pai-linha {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--esp-7);
+  align-items: stretch;
+}
+
+.pai-grafico__extra {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-5);
+}
+
+.pai-total {
+  font-size: var(--texto-md);
+  color: var(--cor-texto-2);
+}
+
+.pai-barras {
+  height: 220px;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: var(--esp-6);
+  align-items: end;
+  padding-top: var(--esp-5);
+}
+
+.pai-barras--denso {
+  gap: 3px;
+}
+
+.pai-dia {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--esp-2);
+}
+
+.pai-dia__valor {
+  font-size: var(--texto-xs);
+  color: var(--cor-texto-suave);
+}
+
+.pai-dia__barra {
+  width: 100%;
+  max-width: 44px;
+  min-height: 2px;
+  border-radius: var(--raio-xs) var(--raio-xs) 0 0;
+  background: var(--cor-primaria-grafico-suave);
+}
+
+.pai-dia__barra--hoje {
+  background: var(--cor-primaria);
+}
+
+.pai-dia__rotulo {
+  min-height: 16px;
+  font-size: var(--texto-sm);
+  color: var(--cor-texto-2);
+}
+
+.pai-pendencias {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-9);
+}
+
+.pai-pendencia {
+  display: flex;
+  gap: var(--esp-5);
+  align-items: flex-start;
+}
+
+.pai-ponto {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-top: 6px;
+  border-radius: 50%;
+}
+
+.pai-ponto--alta {
+  background: var(--cor-critico-ponto);
+}
+
+.pai-ponto--media {
+  background: var(--cor-atencao-ponto);
+}
+
+.pai-pendencia__titulo {
+  display: block;
+  font-weight: var(--peso-medio);
+  color: var(--cor-texto);
+  text-decoration: none;
+}
+
+.pai-pendencia__titulo:hover {
+  color: var(--cor-link-hover);
+  text-decoration: underline;
+}
+
+.pai-pendencia__detalhe {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--texto-sm);
+  color: var(--cor-texto-suave);
+}
+
+@media (max-width: 1100px) {
+  .pai-linha {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
