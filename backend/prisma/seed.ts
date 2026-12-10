@@ -401,7 +401,7 @@ export async function semear(prisma: PrismaClient): Promise<{ inserido: boolean 
       const admin = usuarios[0];
       const financeiro = usuarios[3];
 
-      // Configuração da loja (mesmo nome do projeto no Claude Design)
+      // Configuração da loja (mesmo nome usado no protótipo)
       const configuracoes: Record<string, string> = {
         [CHAVES_CONFIGURACAO.nomeSistema]: 'Vitalis',
         [CHAVES_CONFIGURACAO.nomeLoja]: 'Loja Savassi',

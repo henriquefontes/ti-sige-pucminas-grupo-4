@@ -1,6 +1,6 @@
 # Referência visual
 
-Material de **referência** exportado do projeto de design do Vitalis no Claude Design. Não é código de produção e não é importado pela aplicação.
+Material de **referência** exportado do protótipo de design do Vitalis. Não é código de produção e não é importado pela aplicação.
 
 - `telas/`: capturas das telas desenhadas (Painel, Vendas, Estoque, Controlados/SNGPC, Reposição, Contas a pagar, Contas a receber, Fluxo de caixa, Relatórios).
 - `prototipo-vitalis.html`: o protótipo navegável exportado. Serve para consultar medidas, cores e textos; ele depende de um script do editor de design e pode não abrir sozinho no navegador.

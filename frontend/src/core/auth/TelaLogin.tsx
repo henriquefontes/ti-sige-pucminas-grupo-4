@@ -5,7 +5,7 @@ import { chamar, mensagemDeErro } from '../api';
 import { Botao, CampoTexto, Cartao } from '../ui';
 import { useAuth } from './ContextoAuth';
 
-/** Tela de login (não existe no Claude Design; segue o mesmo padrão visual). */
+/** Tela de login (não existe no protótipo; segue o mesmo padrão visual). */
 export function TelaLogin() {
   const { usuario, entrar } = useAuth();
   const local = useLocation();
