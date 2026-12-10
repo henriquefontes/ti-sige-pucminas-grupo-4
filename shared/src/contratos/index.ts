@@ -4,3 +4,7 @@ export * from './vendas';
 export * from './atendimento';
 export * from './estoque';
 export * from './financeiro';
+export * from './painel';
+export * from './reposicao';
+export * from './relatorios';
+export * from './administracao';

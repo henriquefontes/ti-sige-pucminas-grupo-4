@@ -3,10 +3,13 @@
  * - npm run db:seed  → insere os dados no banco de DATABASE_URL, se ele estiver vazio.
  * - npm run db:reset → recria o banco local e chama semear().
  * - Testes podem chamar semear(prisma) depois de limpar o banco.
+ * - `historico: true` (padrão) acrescenta 60 dias de vendas, NF-e, livro de controlados, perdas e
+ *   despesas (ver historico.ts). Os testes usam `carregarSeed()` sem histórico, salvo quando pedem.
  */
 import '../src/core/env';
 import {
   PrismaClient,
+  type CategoriaProduto,
   type ClasseProduto,
   type FormaPagamentoConta,
   type Perfil,
@@ -15,6 +18,12 @@ import {
 import { pathToFileURL } from 'node:url';
 import { CHAVES_CONFIGURACAO, hojeNaLoja, isoParaData, somarDias } from '@vitalis/shared';
 import { gerarHashSenha } from '../src/core/auth/senha';
+import { semearHistorico } from './historico';
+
+export interface OpcoesSeed {
+  /** Inclui o histórico de exemplo (padrão: true). */
+  historico?: boolean;
+}
 
 /** Senha de todos os usuários de demonstração (documentada no README). */
 export const SENHA_DEMONSTRACAO = 'vitalis123';
@@ -27,9 +36,9 @@ export const USUARIOS_DEMONSTRACAO: { nome: string; login: string; perfil: Perfi
 ];
 
 export const FORNECEDORES = [
-  { nome: 'Distribuidora Vale Verde Ltda', cnpj: '12345678000195' },
-  { nome: 'Medfarma Distribuidora S.A.', cnpj: '23456789000195' },
-  { nome: 'Panaceia Distribuidora Ltda', cnpj: '34567890000130' },
+  { nome: 'Distribuidora Vale Verde Ltda', cnpj: '12345678000195', prazoEntregaDias: 2 },
+  { nome: 'Medfarma Distribuidora S.A.', cnpj: '23456789000195', prazoEntregaDias: 3 },
+  { nome: 'Panaceia Distribuidora Ltda', cnpj: '34567890000130', prazoEntregaDias: 5 },
 ];
 
 /** [número do lote, dias até a validade (negativo = vencido), quantidade, custo unitário em centavos] */
@@ -40,6 +49,7 @@ interface ProdutoSeed {
   principioAtivo: string;
   codigoBarras: string;
   classe: ClasseProduto;
+  categoria: CategoriaProduto;
   tipoControle?: TipoControle;
   listaPortaria344?: string;
   precoVendaCentavos: number;
@@ -55,6 +65,7 @@ export const PRODUTOS: ProdutoSeed[] = [
     principioAtivo: 'Dipirona sódica',
     codigoBarras: ean(1),
     classe: 'GENERICO',
+    categoria: 'ANALGESICOS',
     precoVendaCentavos: 690,
     estoqueMinimo: 60,
     lotes: [['DP2291', 540, 184, 210]],
@@ -64,6 +75,7 @@ export const PRODUTOS: ProdutoSeed[] = [
     principioAtivo: 'Dipirona sódica',
     codigoBarras: ean(2),
     classe: 'REFERENCIA',
+    categoria: 'ANALGESICOS',
     precoVendaCentavos: 1890,
     estoqueMinimo: 20,
     lotes: [['NV1120', 400, 35, 920]],
@@ -73,6 +85,7 @@ export const PRODUTOS: ProdutoSeed[] = [
     principioAtivo: 'Paracetamol',
     codigoBarras: ean(3),
     classe: 'GENERICO',
+    categoria: 'ANALGESICOS',
     precoVendaCentavos: 890,
     estoqueMinimo: 40,
     lotes: [
@@ -85,6 +98,7 @@ export const PRODUTOS: ProdutoSeed[] = [
     principioAtivo: 'Paracetamol',
     codigoBarras: ean(4),
     classe: 'REFERENCIA',
+    categoria: 'ANALGESICOS',
     precoVendaCentavos: 2450,
     estoqueMinimo: 15,
     lotes: [['TY3301', 420, 22, 1300]],
@@ -94,6 +108,7 @@ export const PRODUTOS: ProdutoSeed[] = [
     principioAtivo: 'Ibuprofeno',
     codigoBarras: ean(5),
     classe: 'REFERENCIA',
+    categoria: 'ANALGESICOS',
     precoVendaCentavos: 1590,
     estoqueMinimo: 30,
     lotes: [['IB4402', 38, 58, 640]],
@@ -103,6 +118,7 @@ export const PRODUTOS: ProdutoSeed[] = [
     principioAtivo: 'Losartana potássica',
     codigoBarras: ean(6),
     classe: 'GENERICO',
+    categoria: 'USO_CONTINUO',
     precoVendaCentavos: 1840,
     estoqueMinimo: 40,
     lotes: [['LS1043', 280, 12, 700]],
@@ -112,6 +128,7 @@ export const PRODUTOS: ProdutoSeed[] = [
     principioAtivo: 'Cloridrato de metformina',
     codigoBarras: ean(7),
     classe: 'GENERICO',
+    categoria: 'USO_CONTINUO',
     precoVendaCentavos: 1290,
     estoqueMinimo: 50,
     lotes: [['MT6620', 450, 22, 480]],
@@ -121,6 +138,7 @@ export const PRODUTOS: ProdutoSeed[] = [
     principioAtivo: 'Cloridrato de metformina',
     codigoBarras: ean(8),
     classe: 'REFERENCIA',
+    categoria: 'USO_CONTINUO',
     precoVendaCentavos: 2890,
     estoqueMinimo: 10,
     lotes: [['GF2210', 380, 18, 1600]],
@@ -130,6 +148,7 @@ export const PRODUTOS: ProdutoSeed[] = [
     principioAtivo: 'Omeprazol',
     codigoBarras: ean(9),
     classe: 'GENERICO',
+    categoria: 'USO_CONTINUO',
     precoVendaCentavos: 2210,
     estoqueMinimo: 40,
     lotes: [['OM7719', 600, 96, 820]],
@@ -139,6 +158,7 @@ export const PRODUTOS: ProdutoSeed[] = [
     principioAtivo: 'Sinvastatina',
     codigoBarras: ean(10),
     classe: 'GENERICO',
+    categoria: 'USO_CONTINUO',
     precoVendaCentavos: 1590,
     estoqueMinimo: 30,
     lotes: [
@@ -151,6 +171,7 @@ export const PRODUTOS: ProdutoSeed[] = [
     principioAtivo: 'Maleato de enalapril',
     codigoBarras: ean(11),
     classe: 'GENERICO',
+    categoria: 'USO_CONTINUO',
     precoVendaCentavos: 990,
     estoqueMinimo: 30,
     lotes: [['EN4410', 500, 52, 330]],
@@ -160,6 +181,7 @@ export const PRODUTOS: ProdutoSeed[] = [
     principioAtivo: 'Hidroclorotiazida',
     codigoBarras: ean(12),
     classe: 'GENERICO',
+    categoria: 'USO_CONTINUO',
     precoVendaCentavos: 690,
     estoqueMinimo: 30,
     lotes: [['HC1209', 260, 40, 210]],
@@ -169,6 +191,7 @@ export const PRODUTOS: ProdutoSeed[] = [
     principioAtivo: 'Atenolol',
     codigoBarras: ean(13),
     classe: 'GENERICO',
+    categoria: 'USO_CONTINUO',
     precoVendaCentavos: 890,
     estoqueMinimo: 20,
     lotes: [['AT7701', 210, 27, 300]],
@@ -178,6 +201,7 @@ export const PRODUTOS: ProdutoSeed[] = [
     principioAtivo: 'Loratadina',
     codigoBarras: ean(14),
     classe: 'SIMILAR',
+    categoria: 'ANTIALERGICOS',
     precoVendaCentavos: 1190,
     estoqueMinimo: 20,
     lotes: [['LR3302', 52, 30, 420]],
@@ -187,6 +211,7 @@ export const PRODUTOS: ProdutoSeed[] = [
     principioAtivo: 'Maleato de dexclorfeniramina',
     codigoBarras: ean(15),
     classe: 'SIMILAR',
+    categoria: 'ANTIALERGICOS',
     precoVendaCentavos: 990,
     estoqueMinimo: 15,
     lotes: [['DX5501', 310, 24, 350]],
@@ -196,6 +221,7 @@ export const PRODUTOS: ProdutoSeed[] = [
     principioAtivo: 'Nimesulida',
     codigoBarras: ean(16),
     classe: 'SIMILAR',
+    categoria: 'ANALGESICOS',
     precoVendaCentavos: 890,
     estoqueMinimo: 20,
     lotes: [['NM6610', 190, 33, 300]],
@@ -205,6 +231,7 @@ export const PRODUTOS: ProdutoSeed[] = [
     principioAtivo: 'Butilbrometo de escopolamina + dipirona',
     codigoBarras: ean(17),
     classe: 'REFERENCIA',
+    categoria: 'ANALGESICOS',
     precoVendaCentavos: 2790,
     estoqueMinimo: 15,
     lotes: [['BC9901', 360, 19, 1500]],
@@ -214,6 +241,7 @@ export const PRODUTOS: ProdutoSeed[] = [
     principioAtivo: 'Dipirona + orfenadrina + cafeína',
     codigoBarras: ean(18),
     classe: 'REFERENCIA',
+    categoria: 'ANALGESICOS',
     precoVendaCentavos: 1090,
     estoqueMinimo: 30,
     lotes: [['DF4420', 410, 64, 560]],
@@ -223,6 +251,7 @@ export const PRODUTOS: ProdutoSeed[] = [
     principioAtivo: 'Dipirona + isometepteno + cafeína',
     codigoBarras: ean(19),
     classe: 'REFERENCIA',
+    categoria: 'ANALGESICOS',
     precoVendaCentavos: 2190,
     estoqueMinimo: 15,
     lotes: [['NS2203', 280, 8, 1150]],
@@ -232,6 +261,7 @@ export const PRODUTOS: ProdutoSeed[] = [
     principioAtivo: 'Cloreto de sódio',
     codigoBarras: ean(20),
     classe: 'OUTRO',
+    categoria: 'HIGIENE_E_CUIDADOS',
     precoVendaCentavos: 790,
     estoqueMinimo: 20,
     lotes: [['SF7720', 700, 30, 290]],
@@ -241,6 +271,7 @@ export const PRODUTOS: ProdutoSeed[] = [
     principioAtivo: 'Dermocosmético',
     codigoBarras: ean(21),
     classe: 'OUTRO',
+    categoria: 'HIGIENE_E_CUIDADOS',
     precoVendaCentavos: 6490,
     estoqueMinimo: 10,
     lotes: [['PS5520', 360, 31, 3100]],
@@ -250,6 +281,7 @@ export const PRODUTOS: ProdutoSeed[] = [
     principioAtivo: 'Higiene infantil',
     codigoBarras: ean(22),
     classe: 'OUTRO',
+    categoria: 'HIGIENE_E_CUIDADOS',
     precoVendaCentavos: 5990,
     estoqueMinimo: 10,
     lotes: [['FR8830', 900, 8, 3850]],
@@ -259,6 +291,7 @@ export const PRODUTOS: ProdutoSeed[] = [
     principioAtivo: 'Ácido ascórbico',
     codigoBarras: ean(23),
     classe: 'SIMILAR',
+    categoria: 'SUPLEMENTOS',
     precoVendaCentavos: 1490,
     estoqueMinimo: 20,
     lotes: [['VC1101', 25, 26, 620]],
@@ -269,6 +302,7 @@ export const PRODUTOS: ProdutoSeed[] = [
     principioAtivo: 'Amoxicilina',
     codigoBarras: ean(24),
     classe: 'GENERICO',
+    categoria: 'ANTIMICROBIANOS',
     tipoControle: 'ANTIMICROBIANO',
     precoVendaCentavos: 3250,
     estoqueMinimo: 30,
@@ -282,6 +316,7 @@ export const PRODUTOS: ProdutoSeed[] = [
     principioAtivo: 'Azitromicina',
     codigoBarras: ean(25),
     classe: 'GENERICO',
+    categoria: 'ANTIMICROBIANOS',
     tipoControle: 'ANTIMICROBIANO',
     precoVendaCentavos: 2780,
     estoqueMinimo: 20,
@@ -292,6 +327,7 @@ export const PRODUTOS: ProdutoSeed[] = [
     principioAtivo: 'Cefalexina',
     codigoBarras: ean(26),
     classe: 'GENERICO',
+    categoria: 'ANTIMICROBIANOS',
     tipoControle: 'ANTIMICROBIANO',
     precoVendaCentavos: 2290,
     estoqueMinimo: 15,
@@ -302,6 +338,7 @@ export const PRODUTOS: ProdutoSeed[] = [
     principioAtivo: 'Cloridrato de ciprofloxacino',
     codigoBarras: ean(27),
     classe: 'GENERICO',
+    categoria: 'ANTIMICROBIANOS',
     tipoControle: 'ANTIMICROBIANO',
     precoVendaCentavos: 3490,
     estoqueMinimo: 10,
@@ -313,6 +350,7 @@ export const PRODUTOS: ProdutoSeed[] = [
     principioAtivo: 'Clonazepam',
     codigoBarras: ean(28),
     classe: 'GENERICO',
+    categoria: 'SISTEMA_NERVOSO',
     tipoControle: 'CONTROLADO',
     listaPortaria344: 'B1',
     precoVendaCentavos: 1420,
@@ -324,6 +362,7 @@ export const PRODUTOS: ProdutoSeed[] = [
     principioAtivo: 'Cloridrato de sertralina',
     codigoBarras: ean(29),
     classe: 'GENERICO',
+    categoria: 'SISTEMA_NERVOSO',
     tipoControle: 'CONTROLADO',
     listaPortaria344: 'C1',
     precoVendaCentavos: 3290,
@@ -338,6 +377,7 @@ export const PRODUTOS: ProdutoSeed[] = [
     principioAtivo: 'Cloridrato de fluoxetina',
     codigoBarras: ean(30),
     classe: 'GENERICO',
+    categoria: 'SISTEMA_NERVOSO',
     tipoControle: 'CONTROLADO',
     listaPortaria344: 'C1',
     precoVendaCentavos: 1890,
@@ -381,7 +421,10 @@ export const CLIENTES: [string, string, string, number | null, string | null][] 
  * Insere os dados de exemplo. Não faz nada se já houver usuários,
  * para nunca duplicar dados no servidor do grupo.
  */
-export async function semear(prisma: PrismaClient): Promise<{ inserido: boolean }> {
+export async function semear(
+  prisma: PrismaClient,
+  { historico = true }: OpcoesSeed = {},
+): Promise<{ inserido: boolean }> {
   if ((await prisma.usuario.count()) > 0) {
     console.log('O banco já tem usuários; seed ignorado.');
     return { inserido: false };
@@ -409,6 +452,9 @@ export async function semear(prisma: PrismaClient): Promise<{ inserido: boolean 
         [CHAVES_CONFIGURACAO.prazoCartaoCreditoDias]: '30',
         [CHAVES_CONFIGURACAO.diasAlertaValidade]: '60',
         [CHAVES_CONFIGURACAO.diasAlertaContas]: '7',
+        [CHAVES_CONFIGURACAO.diasSegurancaReposicao]: '7',
+        [CHAVES_CONFIGURACAO.horarioBackup]: '02:00',
+        [CHAVES_CONFIGURACAO.backupsMantidos]: '7',
       };
       await tx.configuracao.createMany({
         data: Object.entries(configuracoes).map(([chave, valor]) => ({ chave, valor })),
@@ -460,7 +506,8 @@ export async function semear(prisma: PrismaClient): Promise<{ inserido: boolean 
           tipo: 'ENTRADA',
           origemTipo: 'MANUAL',
           valorCentavos: 1_841_260,
-          data: dia(-30),
+          // Com o histórico, a implantação é anterior às vendas de exemplo.
+          data: dia(historico ? -61 : -30),
           descricao: 'Saldo inicial (implantação do sistema)',
           usuarioId: admin.id,
         },
@@ -604,8 +651,19 @@ export async function semear(prisma: PrismaClient): Promise<{ inserido: boolean 
           });
         }
       }
+
+      if (historico) {
+        await semearHistorico(tx, {
+          hoje,
+          admin,
+          farmaceutico: usuarios[1],
+          atendente: usuarios[2],
+          financeiro,
+          fornecedores,
+        });
+      }
     },
-    { timeout: 60_000 },
+    { timeout: 180_000, maxWait: 20_000 },
   );
 
   return { inserido: true };

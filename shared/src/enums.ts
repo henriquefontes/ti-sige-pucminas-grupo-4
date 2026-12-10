@@ -25,6 +25,30 @@ export const ROTULOS_CLASSE_PRODUTO: Record<ClasseProduto, string> = {
   OUTRO: 'Outro',
 };
 
+/** Linha de produto, usada no relatório de vendas por categoria (RF-REL-01). */
+export const CATEGORIAS_PRODUTO = [
+  'ANALGESICOS',
+  'USO_CONTINUO',
+  'ANTIMICROBIANOS',
+  'ANTIALERGICOS',
+  'SISTEMA_NERVOSO',
+  'HIGIENE_E_CUIDADOS',
+  'SUPLEMENTOS',
+  'OUTROS',
+] as const;
+export const CategoriaProduto = z.enum(CATEGORIAS_PRODUTO);
+export type CategoriaProduto = z.infer<typeof CategoriaProduto>;
+export const ROTULOS_CATEGORIA_PRODUTO: Record<CategoriaProduto, string> = {
+  ANALGESICOS: 'Analgésicos e anti-inflamatórios',
+  USO_CONTINUO: 'Uso contínuo',
+  ANTIMICROBIANOS: 'Antimicrobianos',
+  ANTIALERGICOS: 'Antialérgicos',
+  SISTEMA_NERVOSO: 'Sistema nervoso',
+  HIGIENE_E_CUIDADOS: 'Higiene e cuidados',
+  SUPLEMENTOS: 'Suplementos',
+  OUTROS: 'Outros',
+};
+
 export const TIPOS_CONTROLE = ['NENHUM', 'ANTIMICROBIANO', 'CONTROLADO'] as const;
 export const TipoControle = z.enum(TIPOS_CONTROLE);
 export type TipoControle = z.infer<typeof TipoControle>;
@@ -151,7 +175,7 @@ export const STATUS_TRANSMISSAO = ['ACEITA', 'REJEITADA'] as const;
 export const StatusTransmissao = z.enum(STATUS_TRANSMISSAO);
 export type StatusTransmissao = z.infer<typeof StatusTransmissao>;
 
-export const ORIGENS_CONTA_PAGAR = ['MANUAL', 'NOTA_ENTRADA'] as const;
+export const ORIGENS_CONTA_PAGAR = ['MANUAL', 'NOTA_ENTRADA', 'PEDIDO_COMPRA'] as const;
 export const OrigemContaPagar = z.enum(ORIGENS_CONTA_PAGAR);
 export type OrigemContaPagar = z.infer<typeof OrigemContaPagar>;
 
@@ -183,6 +207,32 @@ export const ORIGENS_MOVIMENTO_CAIXA = [
 export const OrigemMovimentoCaixa = z.enum(ORIGENS_MOVIMENTO_CAIXA);
 export type OrigemMovimentoCaixa = z.infer<typeof OrigemMovimentoCaixa>;
 
+export const STATUS_PEDIDO_COMPRA = ['ABERTO', 'RECEBIDO', 'CANCELADO'] as const;
+export const StatusPedidoCompra = z.enum(STATUS_PEDIDO_COMPRA);
+export type StatusPedidoCompra = z.infer<typeof StatusPedidoCompra>;
+export const ROTULOS_STATUS_PEDIDO_COMPRA: Record<StatusPedidoCompra, string> = {
+  ABERTO: 'Aberto',
+  RECEBIDO: 'Recebido',
+  CANCELADO: 'Cancelado',
+};
+
+export const STATUS_BACKUP = ['EM_ANDAMENTO', 'SUCESSO', 'ERRO'] as const;
+export const StatusBackup = z.enum(STATUS_BACKUP);
+export type StatusBackup = z.infer<typeof StatusBackup>;
+export const ROTULOS_STATUS_BACKUP: Record<StatusBackup, string> = {
+  EM_ANDAMENTO: 'Em andamento',
+  SUCESSO: 'Concluído',
+  ERRO: 'Erro',
+};
+
+export const ORIGENS_BACKUP = ['AGENDADO', 'MANUAL'] as const;
+export const OrigemBackup = z.enum(ORIGENS_BACKUP);
+export type OrigemBackup = z.infer<typeof OrigemBackup>;
+export const ROTULOS_ORIGEM_BACKUP: Record<OrigemBackup, string> = {
+  AGENDADO: 'Agendado',
+  MANUAL: 'Manual',
+};
+
 /** Situação de prazo usada para destacar contas (RF-FIN-06) e lotes (RF-EST-04). */
 export const SITUACOES_PRAZO = ['VENCIDA', 'VENCE_EM_BREVE', 'NO_PRAZO'] as const;
 export const SituacaoPrazo = z.enum(SITUACOES_PRAZO);
@@ -200,5 +250,13 @@ export const CHAVES_CONFIGURACAO = {
   prazoCartaoCreditoDias: 'prazoCartaoCreditoDias',
   diasAlertaValidade: 'diasAlertaValidade',
   diasAlertaContas: 'diasAlertaContas',
+  /** Dias de segurança somados ao prazo do fornecedor na reposição (RF-REP-03). */
+  diasSegurancaReposicao: 'diasSegurancaReposicao',
+  /** Horário diário do backup, no fuso da loja, formato HH:MM (RF-ADM-03). */
+  horarioBackup: 'horarioBackup',
+  /** Pasta do backup. Vazia: usa BACKUP_DIR do .env ou ./backups (RF-ADM-03). */
+  pastaBackup: 'pastaBackup',
+  /** Quantidade de backups mantidos; os mais antigos são apagados (RNF-ADM-02). */
+  backupsMantidos: 'backupsMantidos',
 } as const;
 export type ChaveConfiguracao = (typeof CHAVES_CONFIGURACAO)[keyof typeof CHAVES_CONFIGURACAO];

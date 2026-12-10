@@ -12,8 +12,12 @@ export interface MapaEventos {
    * Ouvintes: estoque (devolução no livro) e financeiro (estorno).
    */
   'venda.cancelada': { vendaId: number; itensCanceladosIds: number[]; vendaInteira: boolean };
-  /** Emitido por estoque após importar a NF-e. Ouvinte: financeiro (RF-FIN-02). */
-  'nota.entrada.registrada': { notaId: number };
+  /**
+   * Emitido por estoque após importar a NF-e.
+   * Ouvintes: financeiro (RF-FIN-02) e reposição, que reconhece o pedido recebido (RF-REP-06).
+   * `produtoIds` lista os produtos da nota, sem repetição.
+   */
+  'nota.entrada.registrada': { notaId: number; fornecedorId: number; produtoIds: number[] };
 }
 
 export type NomeEvento = keyof MapaEventos;

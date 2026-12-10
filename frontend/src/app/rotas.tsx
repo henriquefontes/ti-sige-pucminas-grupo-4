@@ -44,7 +44,7 @@ export function resolverRotas(
   }
   for (const grupo of menu) {
     for (const item of grupo.itens) {
-      if (vistos.has(item.caminho) || item.caminho === '/') continue;
+      if (vistos.has(item.caminho)) continue;
       vistos.add(item.caminho);
       rotas.push({
         caminho: item.caminho,

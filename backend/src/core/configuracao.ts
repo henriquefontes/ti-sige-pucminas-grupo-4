@@ -14,6 +14,10 @@ export const PADROES_CONFIGURACAO: Record<ChaveConfiguracao, string> = {
   prazoCartaoCreditoDias: '30',
   diasAlertaValidade: '60',
   diasAlertaContas: '7',
+  diasSegurancaReposicao: '7',
+  horarioBackup: '02:00',
+  pastaBackup: '',
+  backupsMantidos: '7',
 };
 
 export async function obterConfiguracao(

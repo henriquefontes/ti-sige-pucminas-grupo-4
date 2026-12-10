@@ -13,7 +13,7 @@ Material de **referência** exportado do protótipo de design do Vitalis. Não �
 
 ## Telas que não existem no design
 
-Login, Clientes, Convênios, Disponibilidade, Farmácia Popular, Inventário, Caixa diário, o modal de entrada de NF-e e o de cancelamento de venda. Elas seguem o mesmo padrão visual, usando apenas os componentes de `core/ui` e os tokens.
+Login, Clientes, Convênios, Disponibilidade, Farmácia Popular, Inventário, Caixa diário, Auditoria, Usuários, Backups, a aba de pedidos da reposição, o modal de entrada de NF-e e o de cancelamento de venda. Elas seguem o mesmo padrão visual, usando apenas os componentes de `core/ui` e os tokens.
 
 | Tela do design | Caminho no sistema | Parte |
 |---|---|---|
@@ -21,4 +21,6 @@ Login, Clientes, Convênios, Disponibilidade, Farmácia Popular, Inventário, Ca
 | `03-estoque.png` | `/estoque` | Integrante 6 |
 | `04-controlados-sngpc.png` | `/controlados` | Integrante 6 |
 | `06`, `07` e `08` | `/financeiro` (abas) | Integrante 8 |
-| `01-painel.png`, `05-reposicao.png`, `09-relatorios.png` | "Em breve" | fora do escopo |
+| `01-painel.png` | `/` | Integrante 2 |
+| `05-reposicao.png` | `/reposicao` | Integrante 6 |
+| `09-relatorios.png` | `/relatorios` (abas) | Integrante 8 |

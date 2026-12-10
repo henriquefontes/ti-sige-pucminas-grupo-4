@@ -70,26 +70,70 @@ Prioridade: E = essencial, I = importante, D = desejável.
 | RNF-FIN-02 | Lançamentos gerados automaticamente não podem ser apagados, apenas estornados, mantendo a ligação com a venda ou a nota fiscal de origem.     | E      | 7, 8    |
 | RNF-FIN-03 | Os indicadores financeiros do painel devem refletir os lançamentos assim que forem registrados.                                               | I      | 7, 8    |
 
+## Painel
+
+| ID         | Descrição                                                                                                                                                                           | Prior. | Parte |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ | ----- |
+| RF-PAI-01  | Exibir os indicadores do dia: total vendido, ticket médio, lotes que vencem em até 60 dias e contas a pagar na semana.                                                              | E      | 1, 2  |
+| RF-PAI-02  | Exibir o gráfico de vendas dos últimos 7 e dos últimos 30 dias.                                                                                                                     | I      | 1, 2  |
+| RF-PAI-03  | Exibir um quadro de pendências com inconsistências do SNGPC, produtos abaixo do mínimo, lotes perto do vencimento e contas em atraso, cada uma com link para a tela correspondente. | E      | 1, 2  |
+| RF-PAI-04  | Mostrar a cada perfil apenas os indicadores e pendências que ele pode acessar.                                                                                                      | E      | 1, 2  |
+| RNF-PAI-01 | O painel deve carregar em até 3 segundos com os dados de exemplo.                                                                                                                   | I      | 1     |
+
+## Reposição
+
+| ID         | Descrição                                                                                                                               | Prior. | Parte |
+| ---------- | --------------------------------------------------------------------------------------------------------------------------------------- | ------ | ----- |
+| RF-REP-01  | Calcular, para cada produto, o giro médio diário dos últimos 30 dias, a partir das vendas finalizadas.                                  | E      | 5, 6  |
+| RF-REP-02  | Calcular os dias de cobertura do estoque, considerando só os lotes que ainda não terão vencido durante esse período.                    | E      | 5, 6  |
+| RF-REP-03  | Sugerir a quantidade a comprar com base no giro, no prazo de entrega do fornecedor e em dias de segurança configuráveis.                | E      | 5, 6  |
+| RF-REP-04  | Sugerir o fornecedor: o último que vendeu o produto, segundo as NF-e de entrada.                                                        | I      | 5, 6  |
+| RF-REP-05  | Permitir ajustar quantidades, selecionar itens e gerar pedidos de compra agrupados por fornecedor.                                      | E      | 5, 6  |
+| RF-REP-06  | Lançar o valor estimado de cada pedido como previsão em contas a pagar e cancelar essa previsão quando a NF-e do pedido for registrada. | E      | 5, 6  |
+| RF-REP-07  | Consultar os pedidos gerados, com situação (aberto, recebido, cancelado) e itens.                                                       | I      | 5, 6  |
+| RNF-REP-01 | Uma previsão cancelada não é apagada; é estornada, mantendo o histórico.                                                                | E      | 5     |
+
+## Relatórios
+
+| ID         | Descrição                                                                                                                                 | Prior. | Parte |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ------ | ----- |
+| RF-REL-01  | Relatório de vendas por categoria de produto em um período.                                                                               | E      | 7, 8  |
+| RF-REL-02  | Curva ABC dos produtos por faturamento em um período.                                                                                     | E      | 7, 8  |
+| RF-REL-03  | Perdas por vencimento por mês, pelo valor de custo.                                                                                       | E      | 7, 8  |
+| RF-REL-04  | Demonstrativo de resultado simplificado do período: receita bruta, descontos, custo das mercadorias vendidas, despesas pagas e resultado. | E      | 7, 8  |
+| RF-REL-05  | Filtrar todos os relatórios por período e exportá-los em CSV.                                                                             | I      | 7, 8  |
+| RNF-REL-01 | Cada relatório deve ser gerado em até 5 segundos com os dados de exemplo.                                                                 | I      | 7     |
+| RNF-REL-02 | O demonstrativo de resultado é visível só para os perfis financeiro e administrador.                                                      | E      | 7, 8  |
+
+## Administração
+
+| ID         | Descrição                                                                                                                                                                            | Prior. | Parte |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------ | ----- |
+| RF-ADM-01  | Consultar o registro de auditoria com filtros por usuário, período, ação e entidade.                                                                                                 | E      | 3, 4  |
+| RF-ADM-02  | Cadastrar usuários, definir o perfil, desativar e redefinir a senha. Um usuário não pode desativar a si mesmo, e deve existir sempre ao menos um administrador ativo.                | E      | 3, 4  |
+| RF-ADM-03  | Gerar o backup automaticamente uma vez por dia, no horário configurado, numa pasta configurável que pode ficar fora da máquina do banco, como um disco externo ou uma pasta de rede. | E      | 3, 4  |
+| RF-ADM-04  | Listar os backups gerados, com data, tamanho e situação, e permitir gerar um backup na hora.                                                                                         | I      | 3, 4  |
+| RNF-ADM-01 | Só o perfil administrador acessa as telas de administração.                                                                                                                          | E      | 3, 4  |
+| RNF-ADM-02 | O sistema mantém os N backups mais recentes, com N configurável, e apaga os mais antigos.                                                                                            | I      | 3     |
+
 ## Gerais
 
-| ID         | Descrição                                                                                                                                                | Prior. | Parte               |
-| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ | ------------------- |
-| RNF-GER-01 | Cada usuário deve acessar o sistema com login e senha próprios, com permissões definidas por perfil (por exemplo, farmacêutico, atendente e financeiro). | E      | base                |
-| RNF-GER-02 | O tratamento de dados pessoais deve seguir a LGPD, com acesso restrito e proteção adicional aos dados de saúde.                                          | E      | base, 3             |
-| RNF-GER-03 | O sistema deve registrar quem fez cada operação e quando, para fins de auditoria.                                                                        | E      | base, todos         |
-| RNF-GER-04 | Deve ser feita cópia de segurança automática dos dados ao menos uma vez por dia, guardada fora da loja.                                                  | E      | base (simplificado) |
-| RNF-GER-05 | O sistema deve estar disponível durante todo o horário de funcionamento da drogaria.                                                                     | I      | não verificável     |
-| RNF-GER-06 | O sistema deve funcionar em navegador web atual, com interface em português.                                                                             | I      | base                |
-| RNF-GER-07 | Um novo atendente deve conseguir registrar uma venda simples após um treinamento de até uma hora.                                                        | D      | não verificável     |
+| ID         | Descrição                                                                                                                                                | Prior. | Parte                       |
+| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ | --------------------------- |
+| RNF-GER-01 | Cada usuário deve acessar o sistema com login e senha próprios, com permissões definidas por perfil (por exemplo, farmacêutico, atendente e financeiro). | E      | base, 3, 4                  |
+| RNF-GER-02 | O tratamento de dados pessoais deve seguir a LGPD, com acesso restrito e proteção adicional aos dados de saúde.                                          | E      | base, 3                     |
+| RNF-GER-03 | O sistema deve registrar quem fez cada operação e quando, para fins de auditoria.                                                                        | E      | base, todos; consulta: 3, 4 |
+| RNF-GER-04 | Deve ser feita cópia de segurança automática dos dados ao menos uma vez por dia, guardada fora da loja.                                                  | E      | 3, 4                        |
+| RNF-GER-05 | O sistema deve estar disponível durante todo o horário de funcionamento da drogaria.                                                                     | I      | não verificável             |
+| RNF-GER-06 | O sistema deve funcionar em navegador web atual, com interface em português.                                                                             | I      | base                        |
+| RNF-GER-07 | Um novo atendente deve conseguir registrar uma venda simples após um treinamento de até uma hora.                                                        | D      | não verificável             |
 
-## Itens simulados ou fora do escopo desta etapa
+## Itens simulados ou fora do escopo
 
-| Item                                          | Tratamento                                                                                                                                          |
-| --------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| RF-VEN-08 — documento fiscal                  | Simulado: chave fictícia e cupom em tela, sem integração com a SEFAZ                                                                                |
-| RF-EST-09 e RNF-EST-01 — transmissão ao SNGPC | Simulado: XML com estrutura simplificada e protocolo fictício, sem envio à Anvisa                                                                   |
-| RF-ATD-07 — Farmácia Popular                  | Simulado: autorização fictícia, sem integração com o Ministério da Saúde                                                                            |
-| RNF-VEN-03 — venda sem internet               | Fora do escopo                                                                                                                                      |
-| RNF-GER-04 — backup                           | Versão simples: script que gera um `pg_dump` com data; o agendamento diário e a cópia para fora da loja ficam a cargo de quem administra o servidor |
-| RNF-GER-05 e RNF-GER-07                       | Não verificáveis nesta etapa                                                                                                                        |
-| Painel, Reposição e Relatórios                | Fora do escopo; ficam "Em breve" no menu                                                                                                            |
+| Item                                          | Tratamento                                                                                                                       |
+| --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| RF-VEN-08 — documento fiscal                  | Simulado: chave fictícia e cupom em tela, sem integração com a SEFAZ                                                             |
+| RF-EST-09 e RNF-EST-01 — transmissão ao SNGPC | Simulado: XML com estrutura simplificada e protocolo fictício, sem envio à Anvisa                                                |
+| RF-ATD-07 — Farmácia Popular                  | Simulado: autorização fictícia, sem integração com o Ministério da Saúde                                                         |
+| RNF-VEN-03 — venda sem internet               | Fora do escopo: exigiria banco local no caixa e regras de contingência fiscal, e as vendas hoje validam lote e saldo no servidor |
+| RNF-GER-05 e RNF-GER-07                       | Não verificáveis nesta etapa                                                                                                     |

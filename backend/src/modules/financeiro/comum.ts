@@ -63,7 +63,9 @@ export function mapearContaPagar(c: ContaPagarCompleta, ctx: ContextoPrazo): Con
         ? c.duplicata
           ? `NF-e ${c.duplicata.nota.numero} · dup. ${c.duplicata.numero}`
           : `NF-e #${c.origemId}`
-        : 'Lançamento manual',
+        : c.origemTipo === 'PEDIDO_COMPRA'
+          ? `Previsão · pedido de compra #${c.origemId}`
+          : 'Lançamento manual',
     descricao: c.descricao,
     vencimento: dataParaISO(c.vencimento),
     valorCentavos: c.valorCentavos,

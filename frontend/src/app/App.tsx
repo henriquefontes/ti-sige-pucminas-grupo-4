@@ -46,19 +46,6 @@ export function App() {
         <ProvedorAuth>
           <Routes>
             <Route path="/login" element={<TelaLogin />} />
-            <Route
-              path="/"
-              element={
-                <RotaProtegida>
-                  <Estrutura>
-                    <ModuloEmDesenvolvimento
-                      titulo="Painel em breve"
-                      texto="O painel com os indicadores da loja está fora do escopo desta etapa. Use o menu ao lado para acessar os módulos."
-                    />
-                  </Estrutura>
-                </RotaProtegida>
-              }
-            />
             {ROTAS.map((rota) => (
               <Route
                 key={rota.caminho}

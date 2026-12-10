@@ -96,7 +96,13 @@ describe('lançamentos automáticos (RF-FIN-02, RF-FIN-04)', () => {
         },
       },
     });
-    await emTransacao((tx) => eventos.emitir('nota.entrada.registrada', { notaId: nota.id }, tx));
+    await emTransacao((tx) =>
+      eventos.emitir(
+        'nota.entrada.registrada',
+        { notaId: nota.id, fornecedorId: nota.fornecedorId, produtoIds: [] },
+        tx,
+      ),
+    );
 
     const res = await request(app)
       .get('/api/financeiro/contas-pagar')

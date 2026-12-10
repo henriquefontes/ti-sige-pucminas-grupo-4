@@ -3,7 +3,7 @@ import type { Perfil } from '@vitalis/shared';
 export interface ItemMenu {
   rotulo: string;
   caminho: string;
-  /** Visível, porém desabilitado (fora do escopo desta etapa). */
+  /** Visível, porém desabilitado (funcionalidade fora do escopo). */
   emBreve?: boolean;
   /**
    * Perfis que veem o item enquanto o módulo não estiver mesclado.
@@ -23,7 +23,7 @@ const TODOS: Perfil[] = ['ADMIN', 'FARMACEUTICO', 'ATENDENTE', 'FINANCEIRO'];
 export const MENU: GrupoMenu[] = [
   {
     rotulo: 'Visão geral',
-    itens: [{ rotulo: 'Painel', caminho: '/', emBreve: true, perfisPadrao: TODOS }],
+    itens: [{ rotulo: 'Painel', caminho: '/', perfisPadrao: TODOS }],
   },
   {
     rotulo: 'Comercial',
@@ -57,7 +57,7 @@ export const MENU: GrupoMenu[] = [
       },
       { rotulo: 'Controlados (SNGPC)', caminho: '/controlados', perfisPadrao: ['FARMACEUTICO'] },
       { rotulo: 'Inventário', caminho: '/inventario', perfisPadrao: ['FARMACEUTICO'] },
-      { rotulo: 'Reposição', caminho: '/reposicao', emBreve: true, perfisPadrao: TODOS },
+      { rotulo: 'Reposição', caminho: '/reposicao', perfisPadrao: ['FARMACEUTICO'] },
     ],
   },
   {
@@ -69,7 +69,15 @@ export const MENU: GrupoMenu[] = [
   },
   {
     rotulo: 'Gestão',
-    itens: [{ rotulo: 'Relatórios', caminho: '/relatorios', emBreve: true, perfisPadrao: TODOS }],
+    itens: [{ rotulo: 'Relatórios', caminho: '/relatorios', perfisPadrao: TODOS }],
+  },
+  {
+    rotulo: 'Administração',
+    itens: [
+      { rotulo: 'Auditoria', caminho: '/administracao/auditoria', perfisPadrao: ['ADMIN'] },
+      { rotulo: 'Usuários', caminho: '/administracao/usuarios', perfisPadrao: ['ADMIN'] },
+      { rotulo: 'Backups', caminho: '/administracao/backups', perfisPadrao: ['ADMIN'] },
+    ],
   },
 ];
 

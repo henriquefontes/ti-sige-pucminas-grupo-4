@@ -12,7 +12,13 @@ describe('barramento de eventos síncrono', () => {
 
   it('ignora evento sem ouvintes', async () => {
     await expect(
-      emTransacao((tx) => eventos.emitir('nota.entrada.registrada', { notaId: 1 }, tx)),
+      emTransacao((tx) =>
+        eventos.emitir(
+          'nota.entrada.registrada',
+          { notaId: 1, fornecedorId: 1, produtoIds: [] },
+          tx,
+        ),
+      ),
     ).resolves.toBeUndefined();
   });
 

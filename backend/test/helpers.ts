@@ -35,9 +35,13 @@ export async function limparBanco(): Promise<void> {
   await prisma.$executeRawUnsafe(`TRUNCATE TABLE ${lista} RESTART IDENTITY CASCADE`);
 }
 
-/** Insere os dados de exemplo do seed (usuários, produtos, lotes, clientes, contas...). */
-export async function carregarSeed(): Promise<void> {
-  await semear(prisma);
+/**
+ * Insere os dados de exemplo do seed (usuários, produtos, lotes, clientes, contas...).
+ * Por padrão, sem o histórico de vendas. Use `carregarSeed({ historico: true })` nos testes
+ * que precisam de giro, curva ABC, perdas ou demonstrativo de resultado.
+ */
+export async function carregarSeed({ historico = false }: { historico?: boolean } = {}) {
+  await semear(prisma, { historico });
 }
 
 /**

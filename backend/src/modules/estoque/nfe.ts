@@ -277,7 +277,16 @@ registrarRota(
       }
 
       // RF-FIN-02 é atendido pelo financeiro, que ouve este evento na mesma transação.
-      await eventos.emitir('nota.entrada.registrada', { notaId: criada.id }, tx);
+      // A reposição também ouve este evento para reconhecer o pedido recebido (RF-REP-06).
+      await eventos.emitir(
+        'nota.entrada.registrada',
+        {
+          notaId: criada.id,
+          fornecedorId: criada.fornecedorId,
+          produtoIds: [...new Set(nfe.itens.map((i) => porEan.get(i.ean)!.id))],
+        },
+        tx,
+      );
       await registrarAuditoria(
         {
           usuarioId: usuario.id,

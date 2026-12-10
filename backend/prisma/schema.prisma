@@ -29,6 +29,18 @@ enum ClasseProduto {
   OUTRO
 }
 
+/// Linha de produto usada nos relatórios de vendas por categoria (RF-REL-01).
+enum CategoriaProduto {
+  ANALGESICOS
+  USO_CONTINUO
+  ANTIMICROBIANOS
+  ANTIALERGICOS
+  SISTEMA_NERVOSO
+  HIGIENE_E_CUIDADOS
+  SUPLEMENTOS
+  OUTROS
+}
+
 enum TipoControle {
   NENHUM
   ANTIMICROBIANO
@@ -119,6 +131,8 @@ enum StatusTransmissao {
 enum OrigemContaPagar {
   MANUAL
   NOTA_ENTRADA
+  /// Previsão lançada pela reposição ao gerar um pedido de compra (RF-REP-06).
+  PEDIDO_COMPRA
 }
 
 enum StatusContaPagar {
@@ -142,6 +156,23 @@ enum StatusContaReceber {
 enum TipoMovimentoCaixa {
   ENTRADA
   SAIDA
+}
+
+enum StatusPedidoCompra {
+  ABERTO
+  RECEBIDO
+  CANCELADO
+}
+
+enum StatusBackup {
+  EM_ANDAMENTO
+  SUCESSO
+  ERRO
+}
+
+enum OrigemBackup {
+  AGENDADO
+  MANUAL
 }
 
 enum OrigemMovimentoCaixa {
@@ -184,6 +215,8 @@ model Usuario {
   contasReceberCriadas    ContaReceber[]
   caixas                  CaixaDiario[]
   movimentosCaixa         MovimentoCaixa[]
+  pedidosCompra           PedidoCompra[]
+  backups                 Backup[]
 }
 
 /// RNF-GER-03: quem fez cada operação e quando.
@@ -199,6 +232,8 @@ model Auditoria {
 
   @@index([entidade, entidadeId])
   @@index([criadoEm])
+  @@index([usuarioId, criadoEm])
+  @@index([acao])
 }
 
 model Configuracao {
@@ -212,34 +247,39 @@ model Configuracao {
 // ============================================================
 
 model Fornecedor {
-  id       Int      @id @default(autoincrement())
-  nome     String
-  cnpj     String   @unique
-  criadoEm DateTime @default(now())
+  id               Int      @id @default(autoincrement())
+  nome             String
+  cnpj             String   @unique
+  /// Dias entre o pedido e a entrega (RF-REP-03).
+  prazoEntregaDias Int      @default(7)
+  criadoEm         DateTime @default(now())
 
-  notas       NotaEntrada[]
-  contasPagar ContaPagar[]
+  notas         NotaEntrada[]
+  contasPagar   ContaPagar[]
+  pedidosCompra PedidoCompra[]
 }
 
 model Produto {
-  id                 Int           @id @default(autoincrement())
+  id                 Int              @id @default(autoincrement())
   nome               String
   principioAtivo     String
-  codigoBarras       String        @unique
+  codigoBarras       String           @unique
   classe             ClasseProduto
-  tipoControle       TipoControle  @default(NENHUM)
+  categoria          CategoriaProduto @default(OUTROS)
+  tipoControle       TipoControle     @default(NENHUM)
   /// Lista da Portaria SVS/MS nº 344/1998 (ex.: B1, C1) para controlados.
   listaPortaria344   String?
   precoVendaCentavos Int
-  estoqueMinimo      Int           @default(0)
-  ativo              Boolean       @default(true)
-  criadoEm           DateTime      @default(now())
-  atualizadoEm       DateTime      @default(now()) @updatedAt
+  estoqueMinimo      Int              @default(0)
+  ativo              Boolean          @default(true)
+  criadoEm           DateTime         @default(now())
+  atualizadoEm       DateTime         @default(now()) @updatedAt
 
   lotes                 Lote[]
   itensNota             ItemNotaEntrada[]
   itensVenda            ItemVenda[]
   movimentosControlados MovimentoControlado[]
+  itensPedidoCompra     ItemPedidoCompra[]
 
   @@index([nome])
   @@index([principioAtivo])
@@ -283,9 +323,10 @@ model NotaEntrada {
   usuario            Usuario?   @relation(fields: [usuarioId], references: [id])
   criadoEm           DateTime   @default(now())
 
-  itens      ItemNotaEntrada[]
-  duplicatas DuplicataNota[]
-  lotes      Lote[]
+  itens            ItemNotaEntrada[]
+  duplicatas       DuplicataNota[]
+  lotes            Lote[]
+  pedidosRecebidos PedidoCompra[]
 }
 
 model ItemNotaEntrada {
@@ -312,15 +353,15 @@ model DuplicataNota {
 }
 
 model Perda {
-  id          Int         @id @default(autoincrement())
-  loteId      Int
-  lote        Lote        @relation(fields: [loteId], references: [id])
-  quantidade  Int
-  motivo      MotivoPerda
-  observacao  String?
-  usuarioId   Int
-  usuario     Usuario     @relation(fields: [usuarioId], references: [id])
-  criadoEm    DateTime    @default(now())
+  id         Int         @id @default(autoincrement())
+  loteId     Int
+  lote       Lote        @relation(fields: [loteId], references: [id])
+  quantidade Int
+  motivo     MotivoPerda
+  observacao String?
+  usuarioId  Int
+  usuario    Usuario     @relation(fields: [usuarioId], references: [id])
+  criadoEm   DateTime    @default(now())
 }
 
 model Inventario {
@@ -434,28 +475,28 @@ model Cliente {
   criadoEm          DateTime  @default(now())
   atualizadoEm      DateTime  @default(now()) @updatedAt
 
-  vendas        Venda[]
-  solicitacoes  SolicitacaoTitular[]
-  dispensacoes  DispensacaoFarmaciaPopular[]
+  vendas       Venda[]
+  solicitacoes SolicitacaoTitular[]
+  dispensacoes DispensacaoFarmaciaPopular[]
 
   @@index([nome])
 }
 
 /// Pedidos do titular dos dados (RF-ATD-08, LGPD).
 model SolicitacaoTitular {
-  id             Int                      @id @default(autoincrement())
-  clienteId      Int
-  cliente        Cliente                  @relation(fields: [clienteId], references: [id])
-  tipo           TipoSolicitacaoTitular
-  status         StatusSolicitacaoTitular @default(PENDENTE)
-  detalhes       Json?
-  resposta       Json?
-  usuarioId      Int
-  usuario        Usuario                  @relation("SolicitacaoRegistradaPor", fields: [usuarioId], references: [id])
-  atendidaPorId  Int?
-  atendidaPor    Usuario?                 @relation("SolicitacaoAtendidaPor", fields: [atendidaPorId], references: [id])
-  atendidaEm     DateTime?
-  criadoEm       DateTime                 @default(now())
+  id            Int                      @id @default(autoincrement())
+  clienteId     Int
+  cliente       Cliente                  @relation(fields: [clienteId], references: [id])
+  tipo          TipoSolicitacaoTitular
+  status        StatusSolicitacaoTitular @default(PENDENTE)
+  detalhes      Json?
+  resposta      Json?
+  usuarioId     Int
+  usuario       Usuario                  @relation("SolicitacaoRegistradaPor", fields: [usuarioId], references: [id])
+  atendidaPorId Int?
+  atendidaPor   Usuario?                 @relation("SolicitacaoAtendidaPor", fields: [atendidaPorId], references: [id])
+  atendidaEm    DateTime?
+  criadoEm      DateTime                 @default(now())
 }
 
 model DispensacaoFarmaciaPopular {
@@ -562,6 +603,9 @@ model ContaPagar {
   /// NOTA_ENTRADA: duplicata que originou esta conta (uma conta por duplicata).
   duplicataId    Int?                 @unique
   duplicata      DuplicataNota?       @relation(fields: [duplicataId], references: [id])
+  /// PEDIDO_COMPRA: pedido cuja previsão esta conta representa (RF-REP-06).
+  pedidoCompraId Int?
+  pedidoCompra   PedidoCompra?        @relation(fields: [pedidoCompraId], references: [id])
   descricao      String
   vencimento     DateTime             @db.Date
   valorCentavos  Int
@@ -656,4 +700,74 @@ model MovimentoCaixa {
 
   @@index([data])
   @@index([origemTipo, origemId])
+}
+
+// ============================================================
+// Reposição
+// ============================================================
+
+/// Pedido de compra gerado pela reposição (RF-REP-05). Um pedido por fornecedor.
+/// Não é apagado: o cancelamento muda a situação e estorna a previsão (RNF-REP-01).
+model PedidoCompra {
+  id                    Int                @id @default(autoincrement())
+  numero                Int                @unique @default(autoincrement())
+  fornecedorId          Int
+  fornecedor            Fornecedor         @relation(fields: [fornecedorId], references: [id])
+  status                StatusPedidoCompra @default(ABERTO)
+  /// Soma de quantidade pedida × custo estimado dos itens.
+  valorEstimadoCentavos Int
+  usuarioId             Int
+  usuario               Usuario            @relation(fields: [usuarioId], references: [id])
+  criadoEm              DateTime           @default(now())
+  /// Data prevista de entrega: criação + prazo de entrega do fornecedor.
+  entregaPrevista       DateTime           @db.Date
+  recebidoEm            DateTime?
+  /// NF-e que recebeu o pedido (RF-REP-06).
+  notaEntradaId         Int?
+  notaEntrada           NotaEntrada?       @relation(fields: [notaEntradaId], references: [id])
+  canceladoEm           DateTime?
+  motivoCancelamento    String?
+
+  itens       ItemPedidoCompra[]
+  contasPagar ContaPagar[]
+
+  @@index([fornecedorId, status])
+}
+
+model ItemPedidoCompra {
+  id                    Int          @id @default(autoincrement())
+  pedidoId              Int
+  pedido                PedidoCompra @relation(fields: [pedidoId], references: [id])
+  produtoId             Int
+  produto               Produto      @relation(fields: [produtoId], references: [id])
+  quantidadeSugerida    Int
+  quantidadePedida      Int
+  /// Custo unitário estimado (último custo de entrada do produto).
+  custoEstimadoCentavos Int
+
+  @@unique([pedidoId, produtoId])
+}
+
+// ============================================================
+// Administração
+// ============================================================
+
+/// Cópias de segurança geradas pelo agendamento diário ou na hora (RF-ADM-03, RF-ADM-04).
+model Backup {
+  id           Int          @id @default(autoincrement())
+  /// Caminho completo do arquivo gerado.
+  arquivo      String
+  tamanhoBytes Int?
+  iniciadoEm   DateTime     @default(now())
+  finalizadoEm DateTime?
+  status       StatusBackup @default(EM_ANDAMENTO)
+  mensagemErro String?
+  origem       OrigemBackup
+  /// Quem pediu o backup manual (null no agendado).
+  usuarioId    Int?
+  usuario      Usuario?     @relation(fields: [usuarioId], references: [id])
+  /// Preenchido quando a retenção apaga o arquivo (o registro é mantido).
+  removidoEm   DateTime?
+
+  @@index([iniciadoEm])
 }

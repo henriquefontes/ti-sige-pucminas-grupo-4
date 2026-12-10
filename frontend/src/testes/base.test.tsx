@@ -14,9 +14,7 @@ import { respostaErro, simularApi } from './utilitarios';
 describe('registro automático de rotas', () => {
   it('sem módulos, todo item do menu cai em "Módulo em desenvolvimento"', () => {
     const rotas = resolverRotas([]);
-    const caminhosMenu = MENU.flatMap((g) => g.itens.map((i) => i.caminho)).filter(
-      (c) => c !== '/',
-    );
+    const caminhosMenu = MENU.flatMap((g) => g.itens.map((i) => i.caminho));
     expect(rotas.map((r) => r.caminho).sort()).toEqual(caminhosMenu.sort());
     expect(rotas.every((r) => !r.registrada)).toBe(true);
   });
@@ -45,10 +43,24 @@ describe('menu lateral', () => {
   }));
 
   it('mostra só os itens do perfil, com "Em breve" desabilitado e pendências', () => {
+    const comEmBreve = [
+      ...grupos,
+      {
+        rotulo: 'Futuro',
+        itens: [
+          {
+            rotulo: 'Item futuro',
+            caminho: '/futuro',
+            emBreve: true,
+            perfis: ['FINANCEIRO' as const],
+          },
+        ],
+      },
+    ];
     render(
       <MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
         <MenuLateral
-          grupos={grupos}
+          grupos={comEmBreve}
           usuario={{ id: 1, nome: 'Ana Lima', login: 'financeiro', perfil: 'FINANCEIRO' }}
           pendencias={{ '/financeiro': 3 }}
           nomeSistema="Vitalis"
@@ -59,7 +71,9 @@ describe('menu lateral', () => {
     const menu = screen.getByRole('navigation', { name: 'Menu principal' });
     expect(within(menu).getByRole('link', { name: /Contas e fluxo de caixa/ })).toBeInTheDocument();
     expect(within(menu).queryByRole('link', { name: /Vendas/ })).not.toBeInTheDocument();
-    expect(within(menu).getByText('Relatórios').closest('[aria-disabled]')).toBeInTheDocument();
+    expect(within(menu).getByText('Item futuro').closest('[aria-disabled]')).toBeInTheDocument();
+    expect(within(menu).getByRole('link', { name: /Relatórios/ })).toBeInTheDocument();
+    expect(within(menu).queryByText('Administração')).not.toBeInTheDocument();
     expect(within(menu).getByLabelText('3 pendências')).toBeInTheDocument();
   });
 });
